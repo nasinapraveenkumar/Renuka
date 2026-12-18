@@ -1,0 +1,114 @@
+import mongoose from "mongoose";
+
+const sectionConfigSchema = new mongoose.Schema(
+  {
+    key: { type: String, required: true, trim: true },
+    label: { type: String, required: true, trim: true },
+    enabled: { type: Boolean, default: true },
+    order: { type: Number, default: 0 },
+  },
+  { _id: false }
+);
+
+const navLinkSchema = new mongoose.Schema(
+  {
+    label: { type: String, required: true, trim: true },
+    href: { type: String, required: true, trim: true },
+    enabled: { type: Boolean, default: true },
+    order: { type: Number, default: 0 },
+  },
+  { _id: false }
+);
+
+const siteSettingsSchema = new mongoose.Schema(
+  {
+    singletonKey: {
+      type: String,
+      unique: true,
+      default: "main",
+      index: true,
+    },
+    seo: {
+      title: { type: String, default: "Paladugu Renuka | Software Engineer" },
+      description: {
+        type: String,
+        default:
+          "Portfolio of Paladugu Renuka — Software Engineer skilled in Core Java, Spring Boot, RESTful APIs, MySQL, Python, Data Engineering, and Automation Testing.",
+      },
+      keywords: {
+        type: [String],
+        default: ["Paladugu Renuka", "Software Engineer", "Java", "Spring Boot", "MySQL", "Data Engineering", "Portfolio"],
+      },
+      ogImage: { type: String, default: "/profile-photo.jpg" },
+      favicon: { type: String, default: "/favicon.svg" },
+      canonicalUrl: { type: String, default: "" },
+      robots: { type: String, default: "index, follow" },
+      twitterHandle: { type: String, default: "" },
+      siteName: { type: String, default: "PR Portfolio" },
+    },
+    appearance: {
+      theme: { type: String, enum: ["dark", "light"], default: "dark" },
+      primaryColor: { type: String, default: "#e4e4e7" },
+      secondaryColor: { type: String, default: "#181a1f" },
+      accentColor: { type: String, default: "#d4d4d8" },
+      fontFamily: { type: String, default: "Inter" },
+      serifFont: { type: String, default: "Playfair Display" },
+      backgroundStyle: {
+        type: String,
+        enum: ["particles", "grid", "gradient", "minimal"],
+        default: "particles",
+      },
+      animationsEnabled: { type: Boolean, default: true },
+    },
+    sections: {
+      type: [sectionConfigSchema],
+      default: [
+        { key: "hero", label: "Hero", enabled: true, order: 0 },
+        { key: "about", label: "About", enabled: true, order: 1 },
+        { key: "skills", label: "Skills", enabled: true, order: 2 },
+        { key: "projects", label: "Projects", enabled: true, order: 3 },
+        { key: "experience", label: "Experience", enabled: true, order: 4 },
+        { key: "education", label: "Education", enabled: true, order: 5 },
+        { key: "certifications", label: "Certifications", enabled: true, order: 6 },
+        { key: "achievements", label: "Achievements", enabled: true, order: 7 },
+        { key: "services", label: "Services", enabled: true, order: 8 },
+        { key: "testimonials", label: "Testimonials", enabled: true, order: 9 },
+        { key: "contact", label: "Contact", enabled: true, order: 10 },
+      ],
+    },
+    navigationLinks: {
+      type: [navLinkSchema],
+      default: [
+        { label: "About", href: "#about", enabled: true, order: 0 },
+        { label: "Skills", href: "#skills", enabled: true, order: 1 },
+        { label: "Projects", href: "#projects", enabled: true, order: 2 },
+        { label: "Experience", href: "#experience", enabled: true, order: 3 },
+        { label: "Education", href: "#education", enabled: true, order: 4 },
+      ],
+    },
+    footer: {
+      brandText: { type: String, default: "PR" },
+      copyrightText: {
+        type: String,
+        default: "Paladugu Renuka · Software Engineer",
+      },
+      links: {
+        type: [
+          {
+            label: { type: String, required: true },
+            href: { type: String, required: true },
+          },
+        ],
+        default: [
+          { label: "About", href: "#about" },
+          { label: "Projects", href: "#projects" },
+          { label: "Experience", href: "#experience" },
+          { label: "Contact", href: "#contact" },
+        ],
+      },
+    },
+  },
+  { timestamps: true }
+);
+
+export const SiteSettings = mongoose.model("SiteSettings", siteSettingsSchema);
