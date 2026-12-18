@@ -41,6 +41,8 @@ export const createApp = () => {
     ...(process.env.CLIENT_URL || "http://localhost:5173").split(","),
     "http://localhost:5173",
     "http://localhost:5174",
+    "https://renu-paladugu.vercel.app",
+    "https://renuka-git-main-team-mbg.vercel.app",
     process.env.RENDER_EXTERNAL_URL,
     process.env.RAILWAY_PUBLIC_DOMAIN ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}` : "",
     process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "",
