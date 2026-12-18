@@ -1,5 +1,5 @@
 {
-  "installCommand": "npm install --include=dev && npm --prefix backend install --omit=dev",
+  "installCommand": "npm install",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "headers": [
@@ -34,11 +34,11 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/api"
+      "destination": "https://renkua.onrender.com/api/$1"
     },
     {
       "source": "/uploads/(.*)",
-      "destination": "/api"
+      "destination": "https://renkua.onrender.com/uploads/$1"
     },
     {
       "source": "/(.*)",
